@@ -1,0 +1,16 @@
+OPÇÃO A - Android Studio
+1. File > Open > pasta LembreteAgua
+2. Aguarde o Gradle sincronizar
+3. Build > Build APK(s) > Locate
+   O arquivo fica em app/build/outputs/apk/debug/app-debug.apk
+
+OPÇÃO B - Sem instalar nada (GitHub)
+1. Crie um repositório no github.com e envie TODO o conteúdo desta pasta
+   (inclusive a pasta oculta .github)
+2. Aba "Actions" > "Gerar APK" > Run workflow (ou ele roda sozinho ao enviar)
+3. Quando terminar (~3-5 min), abra a execução e baixe "LembreteAgua-apk"
+   (zip com o app-debug.apk dentro)
+
+INSTALAR NO CELULAR
+Copie o app-debug.apk para o celular, abra e permita
+"Instalar apps desconhecidos" para o app de arquivos/navegador.
