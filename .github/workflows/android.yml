@@ -10,6 +10,9 @@ jobs:
       - name: Baixar código do repositório
         uses: actions/checkout@v4
 
+      - name: Listar arquivos do projeto
+        run: find . -not -path './.git/*' -type f | sort
+
       - name: Configurar Java (JDK 17)
         uses: actions/setup-java@v4
         with:
