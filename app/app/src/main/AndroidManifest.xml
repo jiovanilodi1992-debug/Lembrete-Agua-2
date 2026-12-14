@@ -13,7 +13,7 @@
 
     <application
         android:label="Lembrete de Água"
-        android:icon="@android:drawable/ic_popup_reminder"
+        android:icon="@mipmap/ic_launcher"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
         <activity android:name=".MainActivity" android:exported="true">
