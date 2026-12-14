@@ -9,7 +9,15 @@ class AlarmReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (!Scheduler.ativo(context)) return
         if (!Scheduler.emPausa(context, System.currentTimeMillis())) {
-            Scheduler.notificar(context)
+            if (Alarme.ativo(context)) {
+                try {
+                    context.startForegroundService(Intent(context, AlarmService::class.java))
+                } catch (e: Exception) {
+                    Scheduler.notificar(context)
+                }
+            } else {
+                Scheduler.notificar(context)
+            }
         }
         Scheduler.agendar(context)
     }
@@ -21,7 +29,7 @@ class BootReceiver : BroadcastReceiver() {
     }
 }
 
-/** Chamado pelo botão "Bebi" da notificação. */
+/** Chamado pelo botão "Bebi" da notificação comum. */
 class CopoReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         Scheduler.addCopo(context, 1)
